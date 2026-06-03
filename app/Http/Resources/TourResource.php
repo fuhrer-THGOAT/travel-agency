@@ -13,6 +13,7 @@ class TourResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'start_date' => $this->start_date,
+            'start_time' => $this->start_time,
             'end_date' => $this->end_date,
             'price' => number_format($this->price, 2),
             'capacity' => $this->capacity,

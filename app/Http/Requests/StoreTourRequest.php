@@ -16,7 +16,8 @@ class StoreTourRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
-            'start_date' => ['required', 'date'],
+            'start_date' => ['required', 'date', 'after:today'],
+            'start_time' => ['nullable', 'date_format:H:i'],
             'price' => ['required', Rule::numeric()->decimal(0, 2)],
             'capacity' => ['required', 'integer', 'min:1'],
         ];

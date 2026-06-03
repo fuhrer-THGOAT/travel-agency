@@ -59,5 +59,32 @@ export const deleteTraveler = (tourId, travelerId, token) =>
   api(`/admin/tours/${tourId}/travelers/${travelerId}`, { method: "DELETE" }, token);
 
 // Users
+export const getUsers = (token) =>
+  api("/admin/users", {}, token);
+
 export const createUser = (data, token) =>
   api("/admin/users/create", { method: "POST", body: JSON.stringify(data) }, token);
+
+export const deleteUser = (userId, token) =>
+  api(`/admin/users/${userId}`, { method: "DELETE" }, token);
+
+// Invoice
+export const downloadTravelerInvoice = async (tourId, travelerId, token) => {
+  const res = await fetch(
+    `${API_BASE}/admin/tours/${tourId}/travelers/${travelerId}/invoice`,
+    { headers: { Authorization: `Bearer ${token}`, Accept: "application/pdf" } }
+  );
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw err;
+  }
+  const blob = await res.blob();
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement("a");
+  a.href     = url;
+  a.download = `facture_voyageur_${travelerId.slice(0, 8)}.pdf`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+};

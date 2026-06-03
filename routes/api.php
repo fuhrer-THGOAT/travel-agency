@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\TourController;
 use App\Http\Controllers\TravelController;
 use App\Http\Controllers\UserController;
@@ -13,6 +14,14 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('admin/users/create', [UserController::class, 'store'])
         ->name('users.store')
+        ->can('create', User::class);
+
+    Route::get('admin/users', [UserController::class, 'index'])
+        ->name('users.index')
+        ->can('create', User::class);
+
+    Route::delete('admin/users/{user}', [UserController::class, 'destroy'])
+        ->name('users.destroy')
         ->can('create', User::class);
 
     Route::controller(TravelController::class)->group(function () {
@@ -48,6 +57,11 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('admin/tours/{tour}/travelers', 'store')->name('travelers.store')->can('create', Tour::class);
         Route::delete('admin/tours/{tour}/travelers/{traveler}', 'destroy')->name('travelers.destroy')->can('create', Tour::class);
     });
+
+    Route::get(
+        'admin/tours/{tour}/travelers/{traveler}/invoice',
+        [InvoiceController::class, 'generateTravelerInvoice']
+    )->name('travelers.invoice')->can('create', Tour::class);
 
     Route::post('logout', [AuthController::class, 'logout'])->name('logout');
 });

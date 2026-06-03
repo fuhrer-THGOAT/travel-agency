@@ -15,7 +15,7 @@ class TourController extends Controller
 {
     public function index(Travel $travel, TourListRequest $request): JsonResource
     {
-        $tours = $travel->tours()->withCount('travelers')
+        $tours = $travel->tours()->with('travel')->withCount('travelers')
             ->when(
                 $request->validated('priceFrom'),
                 fn ($query, string $priceFrom) => $query->priceFrom($priceFrom)

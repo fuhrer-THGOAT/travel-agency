@@ -17,6 +17,6 @@ class TourPolicy
 
     public function create(User $user): bool
     {
-        return false;
+        return $user->isEditor();
     }
 }

@@ -18,7 +18,7 @@ class TravelPolicy
 
     public function create(User $user): bool
     {
-        return false;
+        return $user->isEditor();
     }
 
     public function update(User $user, Travel $travel): bool
